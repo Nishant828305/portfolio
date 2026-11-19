@@ -3,7 +3,7 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 require("dotenv").config();
 const contactRoutes = require("./routes/contactRoutes");
-
+const path = require("path");
 const app = express();
 
 app.use(cors());
@@ -14,6 +14,7 @@ mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB connected"))
   .catch(err => console.log("MongoDB error:", err));
 
+app.use("/images", express.static(path.join(__dirname, "public/images")));  
 app.use("/api/projects", require("./routes/projectRoutes"));
 app.use("/api/contact", contactRoutes);
 

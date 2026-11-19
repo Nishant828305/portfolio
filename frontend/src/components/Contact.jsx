@@ -3,7 +3,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 
 export default function Contact() {
-  const email = "kumarnishantmahato123@gmail.com";
+  const email = "nishantppmahuda@gmail.com";
 
   const [copied, setCopied] = useState(false);
   const [sending, setSending] = useState(false);
